@@ -12,6 +12,7 @@ B.Tech student at IIT (BHU) Varanasi. I build full-stack web apps and LLM system
 | [Kubesleuth](https://github.com/Suryanshu24052006/kubesleuth) | LLM agent (LangGraph + MCP) for Kubernetes root-cause analysis. Found the cause in 15 of 18 real outage runs. | [Demo](https://suryanshu24052006.github.io/kubesleuth/) |
 | [FinReason](https://github.com/Suryanshu24052006/Finreason) | Qwen3-1.7B fine-tuned with QLoRA and GRPO for numeric questions on financial reports. FinQA accuracy 29.1% to 65.0%. | [Demo](https://huggingface.co/spaces/Suryanshu1000/finreason) |
 | [RepoLens](https://github.com/Suryanshu24052006/Repolens-) | Hybrid RAG + agent that answers questions about a codebase with checked file:line citations, benchmarked on SWE-bench Lite. | [Site](https://suryanshu24052006.github.io/Repolens-/) |
+| [CiteGuard](https://github.com/Suryanshu24052006/citeguard-rag) | Technical-doc Q&A that cites sources word for word or refuses: BM25 + dense retrieval, cross-encoder reranking, deterministic citation checks. Refusal accuracy 80% to 96% over a naive RAG baseline. | [Live](https://citeguard-rag-xjrp.onrender.com) |
 
 ### Tools I use
 
