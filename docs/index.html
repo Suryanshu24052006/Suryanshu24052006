@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How my projects work, in 3D · Suryanshu Gautam Chandel</title>
-<meta name="description" content="Interactive 3D diagrams of ten software projects by Suryanshu Gautam Chandel.">
+<meta name="description" content="Interactive 3D diagrams of 15 software projects by Suryanshu Gautam Chandel.">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <style>
   :root { color-scheme: dark; }
@@ -52,8 +52,12 @@ function go() {
   $('name').textContent = p.name; $('line').textContent = p.line;
   $('links').replaceChildren(...[['Code', p.repo], ['Live demo', p.live]].filter(l => l[1]).flatMap(([t, u]) => { const a = document.createElement('a'); a.href = u; a.textContent = t; return [a, ' ']; }));
   const alt = `${p.name}: ` + p.edges.map(([a, b]) => `${p.nodes[a][3]} to ${p.nodes[b][3]}`).join(', ');
-  $('view').setAttribute('aria-label', alt); $('still').alt = alt; $('still').src = `img/${p.id}.png`;
-  view?.show(p); if (still) view.render();
+  $('view').setAttribute('aria-label', alt); $('still').alt = alt; $('still').src = `img/${p.id}.webp`;
+  view?.show(p); if (still) {
+    const out = document.createElement('pre'); out.id = 'frames';
+    for (let i = 0; i < 20; i++) { view.seek(i / 20); out.append($('view').toDataURL('image/webp', .95) + '\n'); }
+    document.body.append(out);
+  }
 }
 addEventListener('hashchange', go); go();
 </script>

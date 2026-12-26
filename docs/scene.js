@@ -1,30 +1,24 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { symbol } from './symbols.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
 export const KINDS = {
   input: ['#9fb3c8', 'Input'], step: ['#3b82f6', 'Processing step'], store: ['#f5a524', 'Data store'],
   model: ['#a472f5', 'Core engine'], gate: ['#f4657a', 'Check'], stop: ['#6b7688', 'Stopped'], out: ['#2fcf8f', 'Output'],
 };
-const DX = 3.5, DZ = 5.1, BG = '#0d1424';
-const HEIGHT = { input: .45, step: 1, store: 1.05, model: 1.15, gate: 1.4, stop: .45, out: .8 };
+const DX = 3.6, DZ = 5.9, BG = '#0d1424';
+const HEIGHT = 1.95; // where labels sit
 
-function block(kind) {
-  const g = new THREE.Group(), h = HEIGHT[kind];
-  const mat = new THREE.MeshStandardMaterial({ color: KINDS[kind][0], roughness: .38, metalness: .12 });
-  const add = (geo, y, m = mat) => { const o = new THREE.Mesh(geo, m); o.position.y = y; o.castShadow = o.receiveShadow = true; g.add(o); return o; };
-  if (kind === 'store') {
-    for (let i = 0; i < 3; i++) add(new THREE.CylinderGeometry(.68, .68, .3, 48), .15 + i * .37);
-  } else if (kind === 'model') {
-    for (let i = 0; i < 3; i++) add(new RoundedBoxGeometry(1.4, .3, 1.4, 4, .08), .15 + i * .42);
-  } else if (kind === 'gate') {
-    add(new THREE.CylinderGeometry(.72, .78, .16, 6), .08);
-    add(new THREE.OctahedronGeometry(.56), .86).rotation.y = Math.PI / 5;
-  } else if (kind === 'out') {
-    add(new THREE.CylinderGeometry(.75, .75, .16, 48), .08);
-    add(new THREE.SphereGeometry(.45, 40, 24), .55);
-  } else add(new RoundedBoxGeometry(1.45, h, 1.25, 4, .1), h / 2);
-  return g;
+// A dark plinth with a glowing rim in the colour of its kind, and the component's symbol on top.
+function block(kind, icon) {
+  const g = new THREE.Group(), c = KINDS[kind][0];
+  const base = new THREE.Mesh(new RoundedBoxGeometry(1.6, .2, 1.5, 4, .09), new THREE.MeshStandardMaterial({ color: '#22304f', roughness: .55 }));
+  base.position.y = .14; base.castShadow = base.receiveShadow = true;
+  const rim = new THREE.Mesh(new RoundedBoxGeometry(1.7, .09, 1.6, 4, .04), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .7 }));
+  rim.position.y = .05;
+  const s = symbol(icon, c); s.position.set(0, .25, .12); s.scale.setScalar(1.12); g.add(rim, base, s); return g;
 }
 
 function textSprite(title, sub, small) {
@@ -45,10 +39,11 @@ function textSprite(title, sub, small) {
 export function createScene(canvas, { still = false } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: still });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(BG);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .32;
   const camera = new THREE.PerspectiveCamera(14, 2, .1, 200);
-  scene.add(new THREE.HemisphereLight('#dbe8ff', '#1a2440', 1.5));
+  scene.add(new THREE.HemisphereLight('#dbe8ff', '#1a2440', .45));
   const sun = new THREE.DirectionalLight('#fff', 2.6); sun.position.set(-7, 14, 8); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0005;
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 12, bottom: -12, near: 1, far: 45 }); scene.add(sun);
@@ -64,20 +59,25 @@ export function createScene(canvas, { still = false } = {}) {
     const cx = (Math.min(...cs) + Math.max(...cs)) / 2, cz = (Math.min(...rs) + Math.max(...rs)) / 2;
     const W = c => (c - cx) * DX, Z = r => (r - cz) * DZ;
     const fw = (Math.max(...cs) - Math.min(...cs)) * DX + 3.4, fd = (Math.max(...rs) - Math.min(...rs)) * DZ + 2.8;
-    const floor = new THREE.Mesh(new RoundedBoxGeometry(fw, .3, fd, 4, .14), new THREE.MeshStandardMaterial({ color: '#1b2742', roughness: .85 }));
+    const floor = new THREE.Mesh(new RoundedBoxGeometry(fw, .3, fd, 4, .14), new THREE.MeshStandardMaterial({ color: '#16203a', roughness: .9 }));
     floor.position.y = -.16; floor.receiveShadow = true; world.add(floor);
-    for (const [kind, c, r, title, sub] of N) {
-      const b = block(kind); b.position.set(W(c), 0, Z(r)); world.add(b);
-      const s = textSprite(title, sub); s.position.set(W(c), HEIGHT[kind] + .22, Z(r)); world.add(s);
-      for (const [dx, y, dz] of [[-1.5, 0, 1], [1.5, 0, 1], [-1.5, HEIGHT[kind] + 1.25, 0], [1.5, HEIGHT[kind] + 1.25, 0]]) pts.push(new THREE.Vector3(W(c) + dx, y, Z(r) + dz));
+    const line = new THREE.LineBasicMaterial({ color: '#2c3d66' }), gp = [];
+    for (let x = -fw / 2 + .9; x < fw / 2 - .1; x += .9) gp.push(x, .002, -fd / 2 + .1, x, .002, fd / 2 - .1);
+    for (let z = -fd / 2 + .9; z < fd / 2 - .1; z += .9) gp.push(-fw / 2 + .1, .002, z, fw / 2 - .1, .002, z);
+    world.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(gp, 3)), line));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) pts.push(new THREE.Vector3(sx * fw / 2, 0, sz * fd / 2));
+    for (const [kind, c, r, title, sub, icon] of N) {
+      const b = block(kind, icon); b.position.set(W(c), 0, Z(r)); world.add(b);
+      const s = textSprite(title, sub); s.position.set(W(c), HEIGHT + .22, Z(r)); world.add(s);
+      for (const [dx, y, dz] of [[-1.5, 0, 1], [1.5, 0, 1], [-1.5, HEIGHT + 1.25, 0], [1.5, HEIGHT + 1.25, 0]]) pts.push(new THREE.Vector3(W(c) + dx, y, Z(r) + dz));
     }
     for (const [a, b, o = {}] of p.edges) edge(p.nodes[a], p.nodes[b], o, W, Z);
     fit();
   }
   function edge(A, B, o, W, Z) {
-    const v = (x, y, z) => new THREE.Vector3(x, y, z), ax = W(A[1]), az = Z(A[2]), bx = W(B[1]), bz = Z(B[2]), R = .9, y = .07;
+    const v = (x, y, z) => new THREE.Vector3(x, y, z), ax = W(A[1]), az = Z(A[2]), bx = W(B[1]), bz = Z(B[2]), R = 1, y = .07;
     // A label stands behind its block, so paths on that side stop short of it.
-    const top = n => .9 * (HEIGHT[n[0]] + .22) + (n[4] ? 1.32 : .78) + .3;
+    const top = n => .9 * (HEIGHT + .22) + (n[4] ? 1.32 : .78) + .3;
     const path = new THREE.CurvePath(); let P;
     if (o.loop) {
       path.add(new THREE.QuadraticBezierCurve3(v(ax - .5, y, az + .8), v((ax + bx) / 2, y, az + 2.1), v(bx + .5, y, bz + .85)));
@@ -105,13 +105,13 @@ export function createScene(canvas, { still = false } = {}) {
     const n = Math.max(1, Math.round(path.getLength() / 2.4));
     for (let i = 0; i < n; i++) {
       const d = new THREE.Mesh(new THREE.SphereGeometry(.12, 16, 12), new THREE.MeshBasicMaterial({ color: '#e8fbff', toneMapped: false }));
-      d.userData = { path, t: (i + .5) / n, v: 1.3 / path.getLength() }; d.position.copy(path.getPointAt(d.userData.t)); world.add(d); dots.push(d);
+      d.userData = { path, i, n, t: (i + .5) / n, v: 1.3 / path.getLength() }; d.position.copy(path.getPointAt(d.userData.t)); world.add(d); dots.push(d);
     }
   }
   // Move the camera back until every block and label is inside the frame, then centre them.
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h || !pts.length) return;
-    renderer.setSize(w, h, false); renderer.setPixelRatio(still ? 2 : Math.min(devicePixelRatio, 2));
+    renderer.setSize(w, h, false); renderer.setPixelRatio(still ? 1.6 : Math.min(devicePixelRatio, 2));
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const dir = new THREE.Vector3(-.14, 1.12, 1).normalize(), target = new THREE.Vector3(); let dist = 50;
     for (let k = 0; k < 12; k++) {
@@ -132,5 +132,7 @@ export function createScene(canvas, { still = false } = {}) {
     if (!still) requestAnimationFrame(frame);
   }
   if (!still) { new ResizeObserver(fit).observe(canvas); requestAnimationFrame(frame); }
-  return { show, reset: fit, render: () => frame(0) };
+  return { show, reset: fit, render: () => frame(0),
+    // Draws one step of a loop: at phase 1 every dot has reached its neighbour's place.
+    seek(phase) { for (const d of dots) { const u = d.userData; d.position.copy(u.path.getPointAt((u.i + phase) / u.n)); } frame(0); } };
 }
