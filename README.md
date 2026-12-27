@@ -2,14 +2,14 @@
 
 B.Tech student at IIT (BHU) Varanasi. I build full-stack web apps and LLM systems, and I measure how they behave under load.
 
-[LinkedIn](https://www.linkedin.com/in/suryanshu-chandel-43866736a/) · [All 15 projects in interactive 3D](https://suryanshu24052006.github.io/Suryanshu24052006/)
+[LinkedIn](https://www.linkedin.com/in/suryanshu-chandel-43866736a/) · [All 16 projects in interactive 3D](https://suryanshu24052006.github.io/Suryanshu24052006/)
 
 **Languages:** TypeScript, Python, C++, SQL<br>
 **Web:** React, Node.js, FastAPI, WebSockets, Server-Sent Events<br>
 **Data and infrastructure:** PostgreSQL, Redis, Docker, GitHub Actions<br>
 **ML and LLMs:** PyTorch, QLoRA, GRPO, LangGraph, MCP, LightGBM, ONNX
 
-## 15 projects and how they work
+## 16 projects and how they work
 
 The dots show data moving through each system. Click a diagram to rotate it in 3D. Blue is a processing step, purple the core engine, amber a data store, red a check, green the output. The Render demos sleep when idle, so a first visit can take a minute.
 
@@ -61,9 +61,17 @@ Company document search that applies access rules **before** searching, so a pag
 
 <a href="https://suryanshu24052006.github.io/Suryanshu24052006/#permvault"><img src="docs/img/permvault.webp" alt="Animated 3D diagram of how PermVault-RAG works" width="100%"></a>
 
+### VeriConflict-RAG
+
+Document Q&A for files that contradict each other. It catches conflicting versions on upload, checks every claim, and says "I don't know" when the evidence is not settled. On a synthetic 200-question benchmark, correct answers rose from **34% to 50%, with 0 wrong out of 80 given**.
+
+[Code](https://github.com/Suryanshu24052006/vericonflict-rag) · [Demo with recorded answers](https://suryanshu24052006.github.io/vericonflict-rag/) · Python, FastAPI, SQLite, PyTorch, Hugging Face
+
+<a href="https://suryanshu24052006.github.io/Suryanshu24052006/#vericonflict"><img src="docs/img/vericonflict.webp" alt="Animated 3D diagram of how VeriConflict-RAG works" width="100%"></a>
+
 ### ShieldGRPO
 
-Security layer that limits what a tool-using agent can do after a prompt injection. In scripted worst-case tests, the 42 attacks its policy covers went from **100% to 0% success**; 6 more use tools it leaves open.
+Security layer that limits what a tool-using agent can do after a prompt injection. In scripted worst-case tests, the 42 attacks its policy covers went from **100% to 0% success**; 6 more use tools it leaves open. Fine-tuning a 1.5B agent on a 6 GB laptop GPU raised task success from **7% to 82%** on unseen tasks of the same types.
 
 [Code](https://github.com/Suryanshu24052006/shieldgrpo-agent) · Python, PyTorch, TRL, FastAPI, Pydantic
 
