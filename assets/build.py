@@ -127,5 +127,5 @@ for old in OUT.glob("*.svg"):
     old.unlink()
 for name, svg in files.items():
     ET.fromstring(svg)
-    (OUT / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
+    (OUT / f"riso-{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
 print(len(files), "images written")
