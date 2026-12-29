@@ -1,6 +1,6 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ghat-hero-dark.svg"><img src="./assets/ghat-hero-light.svg" alt="Suryanshu Gautam Chandel, B.Tech, IIT (BHU) Varanasi. The Varanasi ghats, with 17 lamps on the river, one for each project." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/desk-hero-dark.svg"><img src="./assets/desk-hero-light.svg" alt="Suryanshu Gautam Chandel. LLM systems and full-stack apps. A developer's desk with a cat, in front of a city." width="100%"></picture>
 
-I build LLM systems and full-stack apps, and I measure how well they work. The details behind each result are in its repository. The river has 17 lamps, one for each project.
+I'm a B.Tech student at IIT (BHU) Varanasi. I build LLM systems and full-stack apps, and I measure how well they work. The details behind each result are in its repository.
 
 [See the projects in 3D](https://suryanshu24052006.github.io/Suryanshu24052006/) · [LinkedIn](https://www.linkedin.com/in/suryanshu-chandel-43866736a/)
 
@@ -10,12 +10,12 @@ I build LLM systems and full-stack apps, and I measure how well they work. The d
 
 ## Selected projects
 
-<a href="https://github.com/Suryanshu24052006/Finreason"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ghat-card-finreason-dark.svg"><img src="./assets/ghat-card-finreason-light.svg" alt="FinReason: FinQA test accuracy 29% to 65%" width="278"></picture></a>
-<a href="https://github.com/Suryanshu24052006/Weave"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ghat-card-weave-dark.svg"><img src="./assets/ghat-card-weave-light.svg" alt="Weave: 39,500 deliveries per second with 100 people typing" width="278"></picture></a>
-<a href="https://github.com/Suryanshu24052006/Repolens-"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ghat-card-repolens-dark.svg"><img src="./assets/ghat-card-repolens-light.svg" alt="RepoLens: right file in the top 5 for 79% of issues, against 64% for BM25" width="278"></picture></a>
-<a href="https://github.com/Suryanshu24052006/tickforge"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ghat-card-tickforge-dark.svg"><img src="./assets/ghat-card-tickforge-light.svg" alt="TickForge: median 71 ns per request" width="278"></picture></a>
-<a href="https://github.com/Suryanshu24052006/citeguard-rag"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ghat-card-citeguard-dark.svg"><img src="./assets/ghat-card-citeguard-light.svg" alt="CiteGuard: refused 88% of out-of-scope questions, plain RAG refused none" width="278"></picture></a>
-<a href="https://github.com/Suryanshu24052006/jobpulse"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ghat-card-jobpulse-dark.svg"><img src="./assets/ghat-card-jobpulse-light.svg" alt="JobPulse: four workers ran checks 3.9 times as fast as one" width="278"></picture></a>
+<a href="https://github.com/Suryanshu24052006/Finreason"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/desk-card-finreason-dark.svg"><img src="./assets/desk-card-finreason-light.svg" alt="FinReason: FinQA test accuracy 29% to 65%" width="272"></picture></a>
+<a href="https://github.com/Suryanshu24052006/Weave"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/desk-card-weave-dark.svg"><img src="./assets/desk-card-weave-light.svg" alt="Weave: 39,500 deliveries per second with 100 people typing" width="272"></picture></a>
+<a href="https://github.com/Suryanshu24052006/Repolens-"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/desk-card-repolens-dark.svg"><img src="./assets/desk-card-repolens-light.svg" alt="RepoLens: right file in the top 5 for 79% of issues, against 64% for BM25" width="272"></picture></a>
+<a href="https://github.com/Suryanshu24052006/tickforge"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/desk-card-tickforge-dark.svg"><img src="./assets/desk-card-tickforge-light.svg" alt="TickForge: median 71 ns per request" width="272"></picture></a>
+<a href="https://github.com/Suryanshu24052006/citeguard-rag"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/desk-card-citeguard-dark.svg"><img src="./assets/desk-card-citeguard-light.svg" alt="CiteGuard: refused 88% of out-of-scope questions, plain RAG refused none" width="272"></picture></a>
+<a href="https://github.com/Suryanshu24052006/jobpulse"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/desk-card-jobpulse-dark.svg"><img src="./assets/desk-card-jobpulse-light.svg" alt="JobPulse: four workers ran checks 3.9 times as fast as one" width="272"></picture></a>
 
 **Live demos:** [FinReason examples](https://huggingface.co/spaces/Suryanshu1000/finreason) · [Weave](https://weave-majb.onrender.com) · [RepoLens](https://suryanshu24052006.github.io/Repolens-/) · [CiteGuard](https://citeguard-rag-xjrp.onrender.com) · [JobPulse](https://jobpulse-36r4.onrender.com)<br>
 <sub>The onrender.com demos sleep when idle and can take a minute to start.</sub>
