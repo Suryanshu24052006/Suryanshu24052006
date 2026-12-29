@@ -1,121 +1,117 @@
 """Build the profile images. Usage: python assets/build.py <path to a clone of Furina-he/gitskins>
 
-Colours, grid, section bars and buttons come from the GitSkins "blueprint-cad" theme (MIT).
+Colours and halftone dots come from the GitSkins "riso-duotone" theme (MIT). Layout, mascot and words are my own.
 """
 import importlib.util
+import json
 import sys
 import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location(
-    "blueprint", Path(sys.argv[1]) / "themes" / "blueprint-cad" / "generator.py")
+THEME = Path(sys.argv[1]) / "themes" / "riso-duotone"
+spec = importlib.util.spec_from_file_location("riso", THEME / "generator.py")
 gs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gs)
-SANS, MONO = gs.FONT_SANS, gs.FONT_MONO
+TOKENS = json.loads((THEME / "meta.json").read_text(encoding="utf-8"))["tokens"]
+BIG = '"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif'
+SANS = '"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
+DARK, CREAM = "#17203B", "#FDFBF5"
 
 
-def text(x, y, s, size, fill, weight=400, font=SANS, anchor="start", extra=""):
-    return (f'<text x="{x}" y="{y}" font-family=\'{font}\' font-size="{size}" font-weight="{weight}" '
-            f'fill="{fill}" text-anchor="{anchor}" {extra}>{escape(s)}</text>')
+def text(x, y, s, size, fill, weight=500, font=SANS, extra=""):
+    return (f"<text x=\"{x}\" y=\"{y}\" font-family='{font}' font-size=\"{size}\" font-weight=\"{weight}\" "
+            f'fill="{fill}" {extra}>{escape(s)}</text>')
 
 
-def block(cx, cy, w, h, t, color):
-    """An isometric block whose top face is centred on (cx, cy)."""
-    d = w / 2
-    top = f"{cx},{cy - d} {cx + w},{cy} {cx},{cy + d} {cx - w},{cy}"
-    left = f"{cx - w},{cy} {cx},{cy + d} {cx},{cy + d + h} {cx - w},{cy + h}"
-    right = f"{cx + w},{cy} {cx},{cy + d} {cx},{cy + d + h} {cx + w},{cy + h}"
-    return (f'<g stroke="{color}" stroke-width="1.3" stroke-linejoin="round">'
-            f'<polygon points="{left}" fill="{t["bg"]}"/><polygon points="{right}" fill="{t["schematic_bg"]}"/>'
-            f'<polygon points="{top}" fill="{t["panel"]}"/>'
-            f'<polygon points="{top}" fill="{color}" fill-opacity="0.22"/></g>')
+def misprint(x, y, s, size, ink, plate):
+    """Big type with a second ink plate printed slightly off."""
+    e = 'letter-spacing="-1"'
+    return text(x + 3.5, y + 3.5, s, size, plate, 900, BIG, e) + text(x, y, s, size, ink, 900, BIG, e)
 
 
 def hero(mode):
-    t = gs.THEMES[mode]
-    steps = [(622, 92, 22, "Retrieve", t["cyan"]), (694, 128, 34, "Reason", t["accent"]),
-             (766, 164, 22, "Verify", t["teal"])]
-    path = "M 622 92 L 694 128 L 766 164"
-    art = f'<path d="{path}" fill="none" stroke="{t["line_soft"]}" stroke-width="2" stroke-dasharray="4 4"/>'
-    for x, y, h, label, color in steps:
-        art += block(x, y, 24, h, t, color)
-        art += text(x + 32, y - 10, label, 13, t["text"], 700)
-    cols = [(28, "EDUCATION", "B.Tech, IIT (BHU) Varanasi", t["text"]),
-            (300, "I BUILD", "LLM systems, full-stack apps", t["accent"]),
-            (580, "PROJECTS", "17", t["text"]), (700, "ONLINE DEMOS", "14", t["teal"])]
-    foot = "".join(text(x, 246, a, 10.5, t["text_muted"], 600, MONO) + text(x, 270, b, 17, c, 700)
-                   for x, a, b, c in cols)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="846" height="290" viewBox="0 0 846 290" role="img" aria-label="Suryanshu Gautam Chandel. LLM systems and full-stack apps, measured and tested.">
-{gs.grid_defs("hero-" + mode, t["grid_minor"], t["grid_major"])}
+    t = TOKENS[mode]
+    facts = "29% → 65% on FinQA   ✶   71 ns per order   ✶   17 projects   ✶   14 online demos   ✶   0 made-up numbers   ✶   "
+    w = 980
+    ticker = "".join(text(i * w, 330, facts, 17, DARK, 800, SANS, f'textLength="{w - 14}" xml:space="preserve"')
+                     for i in range(2))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="846" height="346" viewBox="0 0 846 346" role="img" aria-label="Suryanshu Gautam Chandel, IIT (BHU) Varanasi. My AI is allowed to say I don't know. Yours just makes stuff up.">
+<defs>{gs.halftone_pattern("dots", t["secondary"], 0.5, 9, 1.9)}<clipPath id="card"><rect width="846" height="346" rx="18"/></clipPath></defs>
 <style>
-.dot {{ offset-path: path("{path}"); animation: go 4.5s ease-in-out infinite; }}
-@keyframes go {{ 0% {{ offset-distance: 0%; opacity: 0 }} 12% {{ opacity: 1 }} 88% {{ opacity: 1 }} 100% {{ offset-distance: 100%; opacity: 0 }} }}
-@media (prefers-reduced-motion: reduce) {{ .dot {{ animation: none !important; opacity: 0 }} }}
+.tick {{ animation: tick 26s linear infinite }}
+.look {{ animation: look 6s ease-in-out infinite }}
+.lid {{ animation: lid 6s ease-in-out infinite; transform-box: fill-box; transform-origin: top }}
+@keyframes tick {{ to {{ transform: translateX(-{w}px) }} }}
+@keyframes look {{ 0%, 38%, 100% {{ transform: translateX(-9px) }} 48%, 88% {{ transform: translateX(9px) }} }}
+@keyframes lid {{ 0%, 41%, 46%, 100% {{ transform: scaleY(1) }} 43.5% {{ transform: scaleY(2.35) }} }}
+@media (prefers-reduced-motion: reduce) {{ .tick, .look, .lid {{ animation: none !important }} }}
 </style>
-<rect x="0.5" y="0.5" width="845" height="289" fill="{t["bg"]}"/>
-<rect x="1" y="1" width="844" height="288" fill="url(#gmaj-hero-{mode})"/>
-<rect x="0.5" y="0.5" width="845" height="289" fill="none" stroke="{t["line"]}" stroke-width="1.2"/>
-{text(26, 84, "Suryanshu", 50, t["text"], 800, extra='letter-spacing="-0.5"')}
-{text(26, 134, "Gautam Chandel", 50, t["text"], 800, extra='letter-spacing="-0.5"')}
-{text(28, 170, "I build LLM systems and full-stack apps,", 17, t["text_sub"], 600)}
-{text(28, 193, "then measure how well they really work.", 17, t["text_sub"], 600)}
-{art}
-<circle class="dot" r="5" fill="{t["amber"]}"/>
-<rect x="1" y="222" width="844" height="67" fill="{t["panel"]}"/>
-<line x1="0.5" y1="221.5" x2="845.5" y2="221.5" stroke="{t["line"]}"/>
-{foot}
-</svg>
+<g clip-path="url(#card)">
+<rect width="846" height="346" fill="{t["surface"]}"/>
+<circle cx="716" cy="150" r="190" fill="url(#dots)"/>
+{text(34, 50, "Suryanshu Gautam Chandel", 21, t["ink"], 800)}
+{text(34, 73, "B.Tech, IIT (BHU) Varanasi", 15, t["sub"], 500)}
+{misprint(32, 137, "My AI is allowed", 50, t["ink"], t["secondary"])}
+{misprint(32, 192, "to say “I don’t", 50, t["ink"], t["secondary"])}
+{misprint(32, 247, "know.”", 50, t["ink"], t["secondary"])}
+{text(226, 246, "Yours just makes stuff up.", 20, t["ink"], 600)}
+<g transform="rotate(5 700 150)">
+<path d="M 628 72 h 144 a 34 34 0 0 1 34 34 v 74 a 34 34 0 0 1 -34 34 h -72 l -44 40 v -40 h -28 a 34 34 0 0 1 -34 -34 v -74 a 34 34 0 0 1 34 -34 z" fill="{t["accent"]}" transform="translate(7 7)"/>
+<path d="M 628 72 h 144 a 34 34 0 0 1 34 34 v 74 a 34 34 0 0 1 -34 34 h -72 l -44 40 v -40 h -28 a 34 34 0 0 1 -34 -34 v -74 a 34 34 0 0 1 34 -34 z" fill="{t["secondary"]}" stroke="{DARK}" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="662" cy="132" r="25" fill="{CREAM}" stroke="{DARK}" stroke-width="4"/><circle cx="738" cy="132" r="25" fill="{CREAM}" stroke="{DARK}" stroke-width="4"/>
+<g class="look"><circle cx="662" cy="139" r="10" fill="{DARK}"/><circle cx="738" cy="139" r="10" fill="{DARK}"/></g>
+<g class="lid"><path d="M 637 130 a 25 25 0 0 1 50 0 z M 713 130 a 25 25 0 0 1 50 0 z" fill="{t["secondary"]}" stroke="{DARK}" stroke-width="4" stroke-linejoin="round"/></g>
+<path d="M 632 95 l 48 10 M 716 98 l 44 -14" stroke="{DARK}" stroke-width="6" stroke-linecap="round"/>
+<path d="M 676 186 q 26 -2 48 -13" fill="none" stroke="{DARK}" stroke-width="5" stroke-linecap="round"/>
+</g>
+<rect y="304" width="846" height="42" fill="{t["highlight"]}"/>
+<g class="tick" transform="translate(0 0)">{ticker}</g>
+</g></svg>
 """
 
 
-# name, what it is (two lines), big number, what the number means, stack
+# name, joke (two lines), number, what the number means (two lines), colour
 CARDS = {
-    "finreason": ("FinReason", "A 1.7B model fine-tuned on a laptop GPU to", "answer questions on financial reports.",
-                  "29% → 65%", "FinQA test accuracy", "PyTorch · QLoRA · GRPO · FastAPI"),
-    "weave": ("Weave", "Collaborative editor that works offline,", "on a CRDT written from scratch.",
-              "39,500/s", "deliveries, 100 people typing", "TypeScript · React · WebSockets"),
-    "repolens": ("RepoLens", "Answers questions about a codebase and", "checks every file:line citation.",
-                 "79% vs 64%", "right file in top 5, vs BM25", "Python · Embeddings · AST graph"),
-    "tickforge": ("TickForge", "Limit-order-book matching engine, tested", "on 500,000 random orders.",
-                  "71 ns", "median per request", "C++20 · Lock-free queues · Fuzzing"),
-    "citeguard": ("CiteGuard", "Document Q&A that shows an exact quote", "or refuses to answer.",
-                  "88% vs 0%", "off-topic refused, vs plain RAG", "FastAPI · Qdrant · Cross-encoder"),
-    "jobpulse": ("JobPulse", "Tells you when a cron job or website", "quietly stops working.",
-                 "3.9x", "throughput with 4 workers", "FastAPI · PostgreSQL · Redis · React"),
+    "finreason": ("FinReason", "Made a tiny AI do finance", "homework. On a laptop.", "29% → 65%", "accuracy on FinQA,", "before and after training", "secondary"),
+    "weave": ("Weave", "Wi-Fi died? Keep typing.", "It sorts itself out later.", "39,500/s", "edits delivered with", "100 people in one doc", "accent"),
+    "repolens": ("RepoLens", "Answers questions about", "code. Brings receipts.", "79%", "right file in the top 5", "(plain BM25: 64%)", "highlight"),
+    "tickforge": ("TickForge", "Matches stock orders. You", "blinked and missed a lot.", "71 ns", "median per request,", "in C++20", "tertiary"),
+    "citeguard": ("CiteGuard", "Quotes the source or says", "no. Very healthy habit.", "88%", "off-topic questions refused", "(plain RAG: 0%)", "secondary"),
+    "jobpulse": ("JobPulse", "Your cron job died quietly.", "This one tells on it.", "3.9x", "faster checks with", "4 workers instead of 1", "accent"),
 }
+INK_ON = {"secondary": DARK, "accent": CREAM, "highlight": DARK, "tertiary": DARK}
 
 
 def card(mode, key):
-    t = gs.THEMES[mode]
-    name, l1, l2, num, meaning, stack = CARDS[key]
-    uid = f"{key}-{mode}"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="417" height="206" viewBox="0 0 417 206" role="img" aria-label="{escape(f'{name}: {l1} {l2} {num} {meaning}.')}">
-{gs.grid_defs(uid, t["grid_minor"], t["grid_major"])}
-<rect x="0.5" y="0.5" width="416" height="205" fill="{t["bg"]}"/>
-<rect x="1" y="98" width="415" height="70" fill="url(#gmaj-{uid})"/>
-{text(20, 37, name, 22, t["text"], 800)}
-{text(397, 36, "↗", 17, t["accent"], 700, MONO, "end")}
-{text(20, 62, l1, 14, t["text_sub"])}
-{text(20, 82, l2, 14, t["text_sub"])}
-<line x1="0.5" y1="97.5" x2="416.5" y2="97.5" stroke="{t["line_soft"]}"/>
-{text(20, 143, num, 30, t["accent"], 800)}
-{text(397, 141, meaning, 13, t["text"], 600, anchor="end")}
-<line x1="0.5" y1="168.5" x2="416.5" y2="168.5" stroke="{t["line_soft"]}"/>
-{text(20, 191, stack, 12, t["text_muted"], 600, MONO)}
-<rect x="0.5" y="0.5" width="416" height="205" fill="none" stroke="{t["line"]}" stroke-width="1.1"/>
+    t = TOKENS[mode]
+    name, j1, j2, num, m1, m2, c = CARDS[key]
+    fg = DARK if mode == "dark" else INK_ON[c]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="278" height="252" viewBox="0 0 278 252" role="img" aria-label="{escape(f'{name}. {j1} {j2} {num}: {m1} {m2}')}">
+<defs>{gs.halftone_pattern("d", fg, 0.16, 8, 1.6)}</defs>
+<rect x="7" y="7" width="268" height="242" rx="16" fill="{t["ink"]}"/>
+<rect x="2" y="2" width="268" height="242" rx="16" fill="{t["surface"]}" stroke="{t["ink"]}" stroke-width="3"/>
+<path d="M 3.5 128 H 268.5 V 228 a 14.5 14.5 0 0 1 -14.5 14.5 H 18 a 14.5 14.5 0 0 1 -14.5 -14.5 z" fill="{t[c]}"/>
+<path d="M 3.5 128 H 268.5 V 228 a 14.5 14.5 0 0 1 -14.5 14.5 H 18 a 14.5 14.5 0 0 1 -14.5 -14.5 z" fill="url(#d)"/>
+<path d="M 2 128 H 270" stroke="{t["ink"]}" stroke-width="3"/>
+{text(20, 44, name, 25, t["ink"], 900, BIG, 'letter-spacing="-0.5"')}
+{text(20, 78, j1, 16, t["sub"], 600)}
+{text(20, 101, j2, 16, t["sub"], 600)}
+{text(20, 176, num, 36, fg, 900, BIG, 'letter-spacing="-1"')}
+{text(20, 203, m1, 14.5, fg, 700)}
+{text(20, 222, m2, 14.5, fg, 700)}
 </svg>
 """
 
 
-def section(mode, title, note):
-    t = gs.THEMES[mode]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="846" height="40" viewBox="0 0 846 40" role="img" aria-label="{escape(title)}">
-<polygon points="7,14 13,20 7,26 1,20" fill="{t["accent"]}"/>
-{text(24, 26, title, 18, t["text"], 800)}
-{text(846, 25, note, 12, t["text_muted"], 600, MONO, "end")}
-<line x1="0" y1="39.5" x2="846" y2="39.5" stroke="{t["line_soft"]}"/>
+def button(mode, label, w, c):
+    t = TOKENS[mode]
+    fg = DARK if mode == "dark" else INK_ON[c]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="46" viewBox="0 0 {w} 46" role="img" aria-label="{escape(label)}">
+<rect x="6" y="6" width="{w - 7}" height="38" rx="19" fill="{t["ink"]}"/>
+<rect x="1.5" y="1.5" width="{w - 7}" height="38" rx="19" fill="{t[c]}" stroke="{t["ink"]}" stroke-width="3"/>
+{text((w - 4) / 2, 26, label, 15.5, fg, 800, SANS, 'text-anchor="middle"')}
 </svg>
 """
 
@@ -123,13 +119,12 @@ def section(mode, title, note):
 files = {}
 for m in ("light", "dark"):
     files[f"hero-{m}"] = hero(m)
-    files[f"btn-3d-{m}"] = gs.build_button(m, "01", "Projects in 3D", 172, primary=True)
-    files[f"btn-linkedin-{m}"] = gs.build_button(m, "02", "LinkedIn", 130)
-    files[f"sec-featured-{m}"] = section(m, "Featured projects", "click a card for the code")
-    files[f"sec-more-{m}"] = section(m, "More projects", "every number is in its repo")
-    files[f"sec-3d-{m}"] = section(m, "How they work", "animated 3D diagrams")
+    files[f"btn-3d-{m}"] = button(m, "Spin my projects in 3D", 216, "highlight")
+    files[f"btn-linkedin-{m}"] = button(m, "LinkedIn, where I behave", 226, "accent")
     for k in CARDS:
         files[f"card-{k}-{m}"] = card(m, k)
+for old in OUT.glob("*.svg"):
+    old.unlink()
 for name, svg in files.items():
     ET.fromstring(svg)
     (OUT / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")

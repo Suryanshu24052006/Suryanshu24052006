@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="130" height="32" viewBox="0 0 130 32" role="img" aria-label="02 LinkedIn">
-  <polygon points="0.5,0.5 121.5,0.5 129.5,8.5 129.5,31.5 0.5,31.5" fill="#FFFFFF" stroke="#0E2A4D" stroke-width="1"/>
-  <text x="12" y="20" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" font-weight="700" fill="#1D5BB8">[02] <tspan font-weight="600" fill="#0C2340">LinkedIn</tspan></text>
-  <text x="118" y="20" text-anchor="end" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="11" fill="#1D5BB8">&#8599;</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="226" height="46" viewBox="0 0 226 46" role="img" aria-label="LinkedIn, where I behave">
+<rect x="6" y="6" width="219" height="38" rx="19" fill="#17203B"/>
+<rect x="1.5" y="1.5" width="219" height="38" rx="19" fill="#0066CC" stroke="#17203B" stroke-width="3"/>
+<text x="111.0" y="26" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.5" font-weight="800" fill="#FDFBF5" text-anchor="middle">LinkedIn, where I behave</text>
 </svg>

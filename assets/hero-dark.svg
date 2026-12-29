@@ -1,28 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="846" height="290" viewBox="0 0 846 290" role="img" aria-label="Suryanshu Gautam Chandel. LLM systems and full-stack apps, measured and tested.">
-  <defs>
-    <pattern id="gmin-hero-dark" width="12" height="12" patternUnits="userSpaceOnUse">
-      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#112D52" stroke-width="0.6"/>
-    </pattern>
-    <pattern id="gmaj-hero-dark" width="48" height="48" patternUnits="userSpaceOnUse">
-      <rect width="48" height="48" fill="url(#gmin-hero-dark)"/>
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1B4272" stroke-width="0.9"/>
-    </pattern>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="346" viewBox="0 0 846 346" role="img" aria-label="Suryanshu Gautam Chandel, IIT (BHU) Varanasi. My AI is allowed to say I don't know. Yours just makes stuff up.">
+<defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1.90" fill="#FF5E7E" fill-opacity="0.50"/><circle cx="6.8" cy="6.8" r="1.90" fill="#FF5E7E" fill-opacity="0.50"/><circle cx="4.5" cy="9.0" r="1.42" fill="#FF5E7E" fill-opacity="0.28"/></pattern><clipPath id="card"><rect width="846" height="346" rx="18"/></clipPath></defs>
 <style>
-.dot { offset-path: path("M 622 92 L 694 128 L 766 164"); animation: go 4.5s ease-in-out infinite; }
-@keyframes go { 0% { offset-distance: 0%; opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
-@media (prefers-reduced-motion: reduce) { .dot { animation: none !important; opacity: 0 } }
+.tick { animation: tick 26s linear infinite }
+.look { animation: look 6s ease-in-out infinite }
+.lid { animation: lid 6s ease-in-out infinite; transform-box: fill-box; transform-origin: top }
+@keyframes tick { to { transform: translateX(-980px) } }
+@keyframes look { 0%, 38%, 100% { transform: translateX(-9px) } 48%, 88% { transform: translateX(9px) } }
+@keyframes lid { 0%, 41%, 46%, 100% { transform: scaleY(1) } 43.5% { transform: scaleY(2.35) } }
+@media (prefers-reduced-motion: reduce) { .tick, .look, .lid { animation: none !important } }
 </style>
-<rect x="0.5" y="0.5" width="845" height="289" fill="#0A1E38"/>
-<rect x="1" y="1" width="844" height="288" fill="url(#gmaj-hero-dark)"/>
-<rect x="0.5" y="0.5" width="845" height="289" fill="none" stroke="#5EA8F0" stroke-width="1.2"/>
-<text x="26" y="84" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="50" font-weight="800" fill="#ECF5FF" text-anchor="start" letter-spacing="-0.5">Suryanshu</text>
-<text x="26" y="134" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="50" font-weight="800" fill="#ECF5FF" text-anchor="start" letter-spacing="-0.5">Gautam Chandel</text>
-<text x="28" y="170" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="17" font-weight="600" fill="#B3D4F7" text-anchor="start" >I build LLM systems and full-stack apps,</text>
-<text x="28" y="193" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="17" font-weight="600" fill="#B3D4F7" text-anchor="start" >then measure how well they really work.</text>
-<path d="M 622 92 L 694 128 L 766 164" fill="none" stroke="#28558A" stroke-width="2" stroke-dasharray="4 4"/><g stroke="#38BDF8" stroke-width="1.3" stroke-linejoin="round"><polygon points="598,92 622,104.0 622,126.0 598,114" fill="#0A1E38"/><polygon points="646,92 622,104.0 622,126.0 646,114" fill="#07162B"/><polygon points="622,80.0 646,92 622,104.0 598,92" fill="#0D2442"/><polygon points="622,80.0 646,92 622,104.0 598,92" fill="#38BDF8" fill-opacity="0.22"/></g><text x="654" y="82" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="13" font-weight="700" fill="#ECF5FF" text-anchor="start" >Retrieve</text><g stroke="#38BDF8" stroke-width="1.3" stroke-linejoin="round"><polygon points="670,128 694,140.0 694,174.0 670,162" fill="#0A1E38"/><polygon points="718,128 694,140.0 694,174.0 718,162" fill="#07162B"/><polygon points="694,116.0 718,128 694,140.0 670,128" fill="#0D2442"/><polygon points="694,116.0 718,128 694,140.0 670,128" fill="#38BDF8" fill-opacity="0.22"/></g><text x="726" y="118" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="13" font-weight="700" fill="#ECF5FF" text-anchor="start" >Reason</text><g stroke="#2DD4BF" stroke-width="1.3" stroke-linejoin="round"><polygon points="742,164 766,176.0 766,198.0 742,186" fill="#0A1E38"/><polygon points="790,164 766,176.0 766,198.0 790,186" fill="#07162B"/><polygon points="766,152.0 790,164 766,176.0 742,164" fill="#0D2442"/><polygon points="766,152.0 790,164 766,176.0 742,164" fill="#2DD4BF" fill-opacity="0.22"/></g><text x="798" y="154" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="13" font-weight="700" fill="#ECF5FF" text-anchor="start" >Verify</text>
-<circle class="dot" r="5" fill="#FBBF24"/>
-<rect x="1" y="222" width="844" height="67" fill="#0D2442"/>
-<line x1="0.5" y1="221.5" x2="845.5" y2="221.5" stroke="#5EA8F0"/>
-<text x="28" y="246" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" font-weight="600" fill="#72A2D4" text-anchor="start" >EDUCATION</text><text x="28" y="270" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="17" font-weight="700" fill="#ECF5FF" text-anchor="start" >B.Tech, IIT (BHU) Varanasi</text><text x="300" y="246" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" font-weight="600" fill="#72A2D4" text-anchor="start" >I BUILD</text><text x="300" y="270" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="17" font-weight="700" fill="#38BDF8" text-anchor="start" >LLM systems, full-stack apps</text><text x="580" y="246" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" font-weight="600" fill="#72A2D4" text-anchor="start" >PROJECTS</text><text x="580" y="270" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="17" font-weight="700" fill="#ECF5FF" text-anchor="start" >17</text><text x="700" y="246" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="10.5" font-weight="600" fill="#72A2D4" text-anchor="start" >ONLINE DEMOS</text><text x="700" y="270" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="17" font-weight="700" fill="#2DD4BF" text-anchor="start" >14</text>
-</svg>
+<g clip-path="url(#card)">
+<rect width="846" height="346" fill="#1A1C24"/>
+<circle cx="716" cy="150" r="190" fill="url(#dots)"/>
+<text x="34" y="50" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="21" font-weight="800" fill="#F7F4EC" >Suryanshu Gautam Chandel</text>
+<text x="34" y="73" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15" font-weight="500" fill="#C2C5D3" >B.Tech, IIT (BHU) Varanasi</text>
+<text x="35.5" y="140.5" font-family='"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif' font-size="50" font-weight="900" fill="#FF5E7E" letter-spacing="-1">My AI is allowed</text><text x="32" y="137" font-family='"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif' font-size="50" font-weight="900" fill="#F7F4EC" letter-spacing="-1">My AI is allowed</text>
+<text x="35.5" y="195.5" font-family='"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif' font-size="50" font-weight="900" fill="#FF5E7E" letter-spacing="-1">to say “I don’t</text><text x="32" y="192" font-family='"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif' font-size="50" font-weight="900" fill="#F7F4EC" letter-spacing="-1">to say “I don’t</text>
+<text x="35.5" y="250.5" font-family='"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif' font-size="50" font-weight="900" fill="#FF5E7E" letter-spacing="-1">know.”</text><text x="32" y="247" font-family='"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif' font-size="50" font-weight="900" fill="#F7F4EC" letter-spacing="-1">know.”</text>
+<text x="226" y="246" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="600" fill="#F7F4EC" >Yours just makes stuff up.</text>
+<g transform="rotate(5 700 150)">
+<path d="M 628 72 h 144 a 34 34 0 0 1 34 34 v 74 a 34 34 0 0 1 -34 34 h -72 l -44 40 v -40 h -28 a 34 34 0 0 1 -34 -34 v -74 a 34 34 0 0 1 34 -34 z" fill="#22D3EE" transform="translate(7 7)"/>
+<path d="M 628 72 h 144 a 34 34 0 0 1 34 34 v 74 a 34 34 0 0 1 -34 34 h -72 l -44 40 v -40 h -28 a 34 34 0 0 1 -34 -34 v -74 a 34 34 0 0 1 34 -34 z" fill="#FF5E7E" stroke="#17203B" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="662" cy="132" r="25" fill="#FDFBF5" stroke="#17203B" stroke-width="4"/><circle cx="738" cy="132" r="25" fill="#FDFBF5" stroke="#17203B" stroke-width="4"/>
+<g class="look"><circle cx="662" cy="139" r="10" fill="#17203B"/><circle cx="738" cy="139" r="10" fill="#17203B"/></g>
+<g class="lid"><path d="M 637 130 a 25 25 0 0 1 50 0 z M 713 130 a 25 25 0 0 1 50 0 z" fill="#FF5E7E" stroke="#17203B" stroke-width="4" stroke-linejoin="round"/></g>
+<path d="M 632 95 l 48 10 M 716 98 l 44 -14" stroke="#17203B" stroke-width="6" stroke-linecap="round"/>
+<path d="M 676 186 q 26 -2 48 -13" fill="none" stroke="#17203B" stroke-width="5" stroke-linecap="round"/>
+</g>
+<rect y="304" width="846" height="42" fill="#F5B700"/>
+<g class="tick" transform="translate(0 0)"><text x="0" y="330" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17" font-weight="800" fill="#17203B" textLength="966" xml:space="preserve">29% → 65% on FinQA   ✶   71 ns per order   ✶   17 projects   ✶   14 online demos   ✶   0 made-up numbers   ✶   </text><text x="980" y="330" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="17" font-weight="800" fill="#17203B" textLength="966" xml:space="preserve">29% → 65% on FinQA   ✶   71 ns per order   ✶   17 projects   ✶   14 online demos   ✶   0 made-up numbers   ✶   </text></g>
+</g></svg>

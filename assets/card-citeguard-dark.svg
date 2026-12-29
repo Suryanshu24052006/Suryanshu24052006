@@ -1,23 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="417" height="206" viewBox="0 0 417 206" role="img" aria-label="CiteGuard: Document Q&amp;A that shows an exact quote or refuses to answer. 88% vs 0% off-topic refused, vs plain RAG.">
-  <defs>
-    <pattern id="gmin-citeguard-dark" width="12" height="12" patternUnits="userSpaceOnUse">
-      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#112D52" stroke-width="0.6"/>
-    </pattern>
-    <pattern id="gmaj-citeguard-dark" width="48" height="48" patternUnits="userSpaceOnUse">
-      <rect width="48" height="48" fill="url(#gmin-citeguard-dark)"/>
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1B4272" stroke-width="0.9"/>
-    </pattern>
-  </defs>
-<rect x="0.5" y="0.5" width="416" height="205" fill="#0A1E38"/>
-<rect x="1" y="98" width="415" height="70" fill="url(#gmaj-citeguard-dark)"/>
-<text x="20" y="37" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="22" font-weight="800" fill="#ECF5FF" text-anchor="start" >CiteGuard</text>
-<text x="397" y="36" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="17" font-weight="700" fill="#38BDF8" text-anchor="end" >↗</text>
-<text x="20" y="62" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="14" font-weight="400" fill="#B3D4F7" text-anchor="start" >Document Q&amp;A that shows an exact quote</text>
-<text x="20" y="82" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="14" font-weight="400" fill="#B3D4F7" text-anchor="start" >or refuses to answer.</text>
-<line x1="0.5" y1="97.5" x2="416.5" y2="97.5" stroke="#28558A"/>
-<text x="20" y="143" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="30" font-weight="800" fill="#38BDF8" text-anchor="start" >88% vs 0%</text>
-<text x="397" y="141" font-family='"Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", Arial, sans-serif' font-size="13" font-weight="600" fill="#ECF5FF" text-anchor="end" >off-topic refused, vs plain RAG</text>
-<line x1="0.5" y1="168.5" x2="416.5" y2="168.5" stroke="#28558A"/>
-<text x="20" y="191" font-family='"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' font-size="12" font-weight="600" fill="#72A2D4" text-anchor="start" >FastAPI · Qdrant · Cross-encoder</text>
-<rect x="0.5" y="0.5" width="416" height="205" fill="none" stroke="#5EA8F0" stroke-width="1.1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="278" height="252" viewBox="0 0 278 252" role="img" aria-label="CiteGuard. Quotes the source or says no. Very healthy habit. 88%: off-topic questions refused (plain RAG: 0%)">
+<defs><pattern id="d" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2.0" cy="2.0" r="1.60" fill="#17203B" fill-opacity="0.16"/><circle cx="6.0" cy="6.0" r="1.60" fill="#17203B" fill-opacity="0.16"/><circle cx="4.0" cy="8.0" r="1.20" fill="#17203B" fill-opacity="0.09"/></pattern></defs>
+<rect x="7" y="7" width="268" height="242" rx="16" fill="#F7F4EC"/>
+<rect x="2" y="2" width="268" height="242" rx="16" fill="#1A1C24" stroke="#F7F4EC" stroke-width="3"/>
+<path d="M 3.5 128 H 268.5 V 228 a 14.5 14.5 0 0 1 -14.5 14.5 H 18 a 14.5 14.5 0 0 1 -14.5 -14.5 z" fill="#FF5E7E"/>
+<path d="M 3.5 128 H 268.5 V 228 a 14.5 14.5 0 0 1 -14.5 14.5 H 18 a 14.5 14.5 0 0 1 -14.5 -14.5 z" fill="url(#d)"/>
+<path d="M 2 128 H 270" stroke="#F7F4EC" stroke-width="3"/>
+<text x="20" y="44" font-family='"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif' font-size="25" font-weight="900" fill="#F7F4EC" letter-spacing="-0.5">CiteGuard</text>
+<text x="20" y="78" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16" font-weight="600" fill="#C2C5D3" >Quotes the source or says</text>
+<text x="20" y="101" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="16" font-weight="600" fill="#C2C5D3" >no. Very healthy habit.</text>
+<text x="20" y="176" font-family='"Segoe UI Black", "Arial Black", "Inter", system-ui, sans-serif' font-size="36" font-weight="900" fill="#17203B" letter-spacing="-1">88%</text>
+<text x="20" y="203" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.5" font-weight="700" fill="#17203B" >off-topic questions refused</text>
+<text x="20" y="222" font-family='"Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14.5" font-weight="700" fill="#17203B" >(plain RAG: 0%)</text>
 </svg>
